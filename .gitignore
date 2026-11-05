@@ -1,0 +1,23 @@
+# 私密配置
+.env
+.env.*
+secrets.h
+secrets.*
+credentials.*
+!.env.example
+!secrets.example.h
+
+# Arduino 编译产物
+build/
+*.bin
+*.elf
+*.map
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 临时备份压缩包
+*.zip
