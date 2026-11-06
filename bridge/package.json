@@ -1,0 +1,16 @@
+{
+  "name": "gpt01-mcp-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "XIAOCHUN LAB GPT-01 local MCP face-control bridge",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check server.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "latest",
+    "@modelcontextprotocol/server": "latest",
+    "zod": "latest"
+  }
+}

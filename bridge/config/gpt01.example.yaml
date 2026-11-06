@@ -1,0 +1,9 @@
+# 示例文件仅展示字段位置；真实配置请保存在仓库外。
+config_version: 1
+control_plane:
+  base_url: https://api.openai.com
+  tunnel_id: REPLACE_WITH_YOUR_OWN_TUNNEL_ID
+  api_key: env:CONTROL_PLANE_API_KEY
+mcp:
+  server_urls:
+    - url: http://127.0.0.1:8787/mcp

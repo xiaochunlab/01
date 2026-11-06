@@ -21,3 +21,14 @@ Thumbs.db
 
 # 临时备份压缩包
 *.zip
+# 本地 MCP 与隧道私密数据
+gpt01.yaml
+*.env
+.env*
+secrets.*
+node_modules/
+logs/
+bridge/config/*.yaml
+!bridge/config/*.example.yaml
+tunnel-client.exe
+cloudflared.exe
