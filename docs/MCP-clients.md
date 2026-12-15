@@ -24,4 +24,4 @@
 2. 按服务选择 OAuth 或 API key。若入口转发到本项目 VPS 服务并沿用其 Bearer 验证，选 API key，发送方式选 Authorization: Bearer，只填该服务的控制令牌，不要再加 Bearer 前缀。不要使用设备令牌、模型 API Key 或 OpenAI 隧道密钥。
 3. 仅向可信用户开放。共享连接器可能让其他成员控制同一台机器人。确认能发现 set_face 后再测试。
 
-以上步骤用于表情控制。USB 小纸条使用独立发送脚本，云端文字功能仍待实机联调。
+以上步骤用于表情控制。USB 小纸条使用独立发送脚本，[云端文字版](../firmware/05_notes/README.md)已通过 VPS 直接调用 MCP 到实机显示的测试。连接器需指向 V0.5 服务并能发现 `show_text` 和 `show_message`。通过 ChatGPT 或 Claude 连接器发文字仍待分别实测。

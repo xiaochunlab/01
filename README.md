@@ -28,25 +28,28 @@
 
 XU-01 使用 ESP32-S3 和 2.8 英寸电容触摸屏。你可以从离线表情和触摸互动开始，再试试网页控制、ChatGPT 表情控制和 [USB 中文小纸条](firmware/05_notes/USB.md)。
 
-第一次制作可以先看[购买清单](hardware/BOM.md)、[打印指南](hardware/printing.md)和[组装教程](hardware/assembly.md)。云端文字功能仍在联调，新手教程也在逐步补齐。
+第一次制作可以先看[购买清单](hardware/BOM.md)、[打印指南](hardware/printing.md)和[组装教程](hardware/assembly.md)。**想让一号机离开电脑也能收中文留言？** 选 [05 云端小纸条](firmware/05_notes/README.md)。接上充电宝或 USB 电源，连上能访问 VPS 的 Wi-Fi，就能接收全屏留言和表情字幕。
 
 ## 先选控制方式
 
 | 你想怎么用 | 从这里开始 | 需要电脑常开吗 |
 |---|---|---|
 | 自动眨眼、触摸互动 | [01 离线表情](firmware/01_offline_expression/README.md) | 不需要 |
+| 数据线直连电脑写字 | [05 USB 版](firmware/05_notes/USB.md) | 发送时需要 |
+| Wi-Fi 接收中文留言和字幕 | [05 云端版 + V0.5 服务端](firmware/05_notes/README.md) | 设备端不需要，VPS 需在线 |
 | 手机浏览器点表情 | [02 Wi-Fi 网页](firmware/02_wifi_control/README.md) | 不需要 |
 | 用 ChatGPT 控制，不买 VPS | [基础篇 · 电脑桥接](docs/本地MCP控制教程.md) · [领取密钥和接入](docs/OpenAI隧道接入.md) | 用 ChatGPT 时需要 |
 | 自建前端、桌面客户端或 Claude | [其他 MCP 客户端接入](docs/MCP-clients.md) | 取决于服务运行位置 |
 | 用自己的 VPS，电脑关机也能控制 | [进阶篇 · 云端控制](server/README.md) | 不需要，需 VPS 常开 |
 
-基础篇沿用 02 固件。电脑上的 [Bridge](bridge/README.md) 和 OpenAI 隧道负责转发指令，需要支持自定义 MCP 的工作区。进阶篇使用 04 固件和独立云端服务，[原版云端 MCP 已通过实机验证](server/README.md)。[开源服务端部署教程](server/DEPLOY.md)已提供，新版已通过 [VPS 服务测试](server/README.md)，待隧道和实机联调。
+以下是**表情控制**的验证进度。基础篇沿用 02 固件。电脑上的 [Bridge](bridge/README.md) 和 OpenAI 隧道负责转发指令，需要支持自定义 MCP 的工作区。进阶篇使用 04 固件和独立云端服务，[原版云端 MCP 已通过实机验证](server/README.md)。[开源服务端部署教程](server/DEPLOY.md)已提供，新版已通过 [VPS 服务测试](server/README.md)，待隧道和实机联调。
 
 
 ## 当前功能
 
 - [x] [USB 小纸条](firmware/05_notes/USB.md) · 浅蓝中文和颜文字，换内容无需重刷
-- [ ] [云端文字 MCP](firmware/05_notes/README.md) · 待实机联调
+- [x] [云端文字 MCP](firmware/05_notes/README.md) · VPS 直接调用，实机显示全屏中文、害羞表情和限时字幕
+- [ ] 从 ChatGPT 或 Claude 连接器直接发送文字的端到端验证
 
 - [x] ESP32-S3 驱动2.8 英寸电容触摸屏
 - [x] 离线表情循环
@@ -64,7 +67,7 @@ XU-01 使用 ESP32-S3 和 2.8 英寸电容触摸屏。你可以从离线表情�
 | V0.2 | Wi‑Fi 局域网控制 | 已实现，整理中 |
 | V0.3 | 电脑端本地控制 MVP | 已实现，整理中 |
 | V0.4 | 云端远程控制与 MCP | 已实现，整理中 |
-| V0.5 | 中文小纸条 | USB 已实测，云端文字待联调 |
+| V0.5 | 中文小纸条 | USB 直连和 VPS 经 Wi-Fi 发送均已实测，分别使用不同固件 |
 | 配套文档 | 新手教程与安装流程 | 编写中 |
 
 ## 仓库结构
