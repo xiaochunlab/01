@@ -45,4 +45,4 @@ npm start
 - 本程序不会修改 Arduino、ESP32 或 LVGL 环境。
 - 关闭 `启动桥接.bat` 的黑色窗口后，MCP 将暂时无法通过这台电脑控制 XU-01。
 - 本地服务仅监听 `127.0.0.1`，不会直接暴露到局域网或公网。
-- Secure MCP Tunnel 与 VPS 云端部署不属于本地桥接的基础配置，将在进阶教程中单独说明。
+- 需要从 ChatGPT 调用时，请继续阅读[免 VPS 连接教程](../docs/本地MCP控制教程.md)和[隧道密钥说明](../docs/OpenAI隧道接入.md)。希望电脑关机后仍能控制请看 [VPS 进阶篇](../server/README.md)。

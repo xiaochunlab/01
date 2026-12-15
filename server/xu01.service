@@ -1,0 +1,17 @@
+[Unit]
+Description=XU-01 cloud bridge
+After=network.target
+
+[Service]
+DynamicUser=yes
+WorkingDirectory=/opt/xu01
+EnvironmentFile=/etc/xu01/server.env
+ExecStart=/usr/bin/node /opt/xu01/server.mjs
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

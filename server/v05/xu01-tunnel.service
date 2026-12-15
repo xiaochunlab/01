@@ -1,0 +1,16 @@
+[Unit]
+Description=XU-01 OpenAI tunnel
+Wants=network-online.target xu01.service
+After=network-online.target xu01.service
+
+[Service]
+DynamicUser=yes
+EnvironmentFile=/etc/xu01/tunnel.env
+ExecStart=/usr/local/bin/tunnel-client run --config /opt/xu01/tunnel.yaml
+Restart=always
+RestartSec=10
+NoNewPrivileges=yes
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target
